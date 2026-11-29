@@ -13,6 +13,7 @@ const recentPosts = (await getPostsNewestFirst()).slice(0, 3);
 
 <Base>
   <section class="hero">
+    <img class="watermark no-print" src="/brand/mascot.svg" alt="" width="124" height="212" />
     <h1>{site.author}</h1>
     <p class="lede">{site.tagline}</p>
     <p>
@@ -50,11 +51,53 @@ const recentPosts = (await getPostsNewestFirst()).slice(0, 3);
 </Base>
 
 <style>
+  /* Masthead: dawn glow over ruled paper, a faint Broncosaurus wallpaper and
+     watermark, closed by a terracotta rule. */
   .hero {
-    padding-top: 1rem;
+    position: relative;
+    overflow: hidden;
+    padding: 2rem var(--space) 2.25rem;
+    margin: 0 calc(var(--space) * -1);
+    background: var(--dawn), var(--ruled);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('/brand/pattern-tile.svg') 0 0 / 100px;
+    opacity: 0.028;
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      var(--accent) 0%,
+      color-mix(in srgb, var(--accent) 33%, transparent) 35%,
+      transparent 65%
+    );
+  }
+  .hero > :not(.watermark) {
+    position: relative;
+  }
+  .watermark {
+    position: absolute;
+    right: -1.5rem;
+    bottom: -1.5rem;
+    width: clamp(8rem, 30vw, 14rem);
+    height: auto;
+    opacity: 0.07;
+    border-radius: 0;
+    pointer-events: none;
   }
   .lede {
     font-family: var(--font-display);
+    font-style: italic;
     font-size: 1.35rem;
     color: var(--muted);
     margin: 0 0 1.5rem;
@@ -62,7 +105,7 @@ const recentPosts = (await getPostsNewestFirst()).slice(0, 3);
   .cta {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.5rem;
+    gap: 0.5rem 1.5rem;
     font-weight: 600;
   }
 </style>

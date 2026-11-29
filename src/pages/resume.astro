@@ -102,11 +102,16 @@ const githubLabel = site.links.github.replace(/^https:\/\//, '');
 </Base>
 
 <style>
+  /* The button wraps below the name once there is no room beside it. */
   .top {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: flex-start;
     gap: 1rem;
+  }
+  .top > div {
+    flex: 1 1 20rem;
   }
   .headline {
     font-family: var(--font-display);
