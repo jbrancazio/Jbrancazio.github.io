@@ -1,32 +1,45 @@
-/* Design tokens — the only place colors, fonts, and spacing are defined. */
+/* Design tokens — the only place colors, fonts, and spacing are defined.
+   Palette is the Pickasaurus system from Home Queue. The site is dark-only
+   because the Broncosaurus art is drawn in bone. */
 :root {
-  --bg: #faf8f5;
-  --surface: #f2ede7;
-  --text: #1f1a17;
-  --muted: #6b625b;
-  --accent: #7b4a2b;
-  --rule: #e4ddd5;
+  /* Pickasaurus palette */
+  --tar-800: #17151f;
+  --tar-700: #1f1c28;
+  --tar-400: #3a3450;
+  --bone-100: #f0ece0;
+  --muted-violet: #9b94a8;
+  --sage: #7a9e8e;
+  --terracotta: #c4906a;
+  --mauve: #b08fba;
 
-  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Iowan Old Style', 'Charter', 'Palatino Linotype', Georgia, serif;
-  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  /* Semantic roles used by components */
+  --bg: var(--tar-800);
+  --surface: var(--tar-700);
+  --text: var(--bone-100);
+  --muted: var(--muted-violet);
+  --accent: var(--terracotta);
+  --label: var(--sage);
+  --rule: var(--tar-400);
+
+  /* Textures */
+  --dawn: radial-gradient(ellipse 80% 50% at 50% -5%, color-mix(in srgb, var(--mauve) 9%, transparent), transparent);
+  --ruled: repeating-linear-gradient(
+    180deg,
+    transparent,
+    transparent 47px,
+    color-mix(in srgb, var(--tar-400) 40%, transparent) 47px,
+    color-mix(in srgb, var(--tar-400) 40%, transparent) 48px
+  );
+
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-display: 'Newsreader', Georgia, serif;
+  --font-mono: 'DM Mono', ui-monospace, monospace;
 
   --measure: 44rem;
   --space: 1.5rem;
   --radius: 10px;
 
-  color-scheme: light dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #161311;
-    --surface: #201b18;
-    --text: #ece6e0;
-    --muted: #a59a91;
-    --accent: #d9a46c;
-    --rule: #2f2824;
-  }
+  color-scheme: dark;
 }
 
 *,
@@ -41,7 +54,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--dawn) no-repeat, var(--bg);
   color: var(--text);
   font-family: var(--font-body);
   font-size: 1.0625rem;
@@ -58,13 +71,16 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 700;
+  font-style: italic;
   line-height: 1.2;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
 h1 {
-  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-size: clamp(2.25rem, 6vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
   margin: 0 0 0.5rem;
 }
 
@@ -139,10 +155,11 @@ td {
 }
 
 .eyebrow {
-  color: var(--accent);
-  font-size: 0.8rem;
+  color: var(--label);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   margin: 0 0 0.5rem;
 }
@@ -161,7 +178,8 @@ td {
   border: 1px solid var(--rule);
   border-radius: 999px;
   padding: 0.1rem 0.65rem;
-  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
   color: var(--muted);
 }
 
@@ -183,6 +201,9 @@ td {
     --text: #000;
     --muted: #444;
     --accent: #000;
+    --label: #000;
+    --rule: #ccc;
+    --dawn: none;
   }
   .no-print {
     display: none !important;

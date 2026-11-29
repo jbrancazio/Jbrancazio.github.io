@@ -13,7 +13,10 @@ const path = Astro.url.pathname;
 
 <header class="no-print">
   <nav aria-label="Main">
-    <a class="name" href="/">{site.author}</a>
+    <a class="name" href="/">
+      <img src="/brand/mascot-head.svg" alt="" width="22" height="40" />
+      {site.author}
+    </a>
     <ul>
       {
         nav.map((item) => (
@@ -35,19 +38,29 @@ const path = Astro.url.pathname;
   nav {
     max-width: var(--measure);
     margin: 0 auto;
-    padding: 1rem var(--space);
+    padding: 0.4rem var(--space);
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 0.5rem 1.5rem;
+    gap: 0 1.5rem;
   }
   .name {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
     font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 1.1rem;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 1.2rem;
     color: var(--text);
     text-decoration: none;
+  }
+  .name img {
+    height: 1.75rem;
+    width: auto;
+    border-radius: 0;
+    opacity: 0.8;
   }
   ul {
     display: flex;
@@ -56,7 +69,10 @@ const path = Astro.url.pathname;
     padding: 0;
     list-style: none;
   }
+  /* Vertical padding gives each link a finger-sized tap target. */
   ul a {
+    display: inline-block;
+    padding: 0.6rem 0;
     color: var(--muted);
     text-decoration: none;
     font-size: 0.95rem;

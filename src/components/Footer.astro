@@ -9,6 +9,10 @@ import { site } from '../site';
       <a href={site.links.linkedin} rel="me">LinkedIn</a>
       <a href={site.links.github} rel="me">GitHub</a>
     </span>
+    <span class="credit">
+      <img src="/brand/mascot-head.svg" alt="" width="8" height="14" />
+      Habitat engineered by Broncosaurus
+    </span>
   </div>
 </footer>
 
@@ -30,5 +34,20 @@ import { site } from '../site';
   .links {
     display: flex;
     gap: 1.25rem;
+  }
+  .credit {
+    flex-basis: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+  }
+  .credit img {
+    height: 0.9rem;
+    width: auto;
+    border-radius: 0;
+    opacity: 0.6;
   }
 </style>
